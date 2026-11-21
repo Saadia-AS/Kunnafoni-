@@ -17,53 +17,102 @@
     </div>
 
     <!-- Rubrique Prévention -->
-    <section style="margin-top: var(--l);">
-        <h2>1. Méthodes Préventives</h2>
-        {% for article in articles_prevention %}
-            <article style="background: var(--surface); padding: var(--s); border-radius: var(--rayon); margin-bottom: var(--s); box-shadow: var(--ombre);">
-                <h3>{{ article.titre }}</h3>
-                <p>{{ article.contenu }}</p>
-                <small style="color: var(--discret);">Source : {{ article.source }} | Mis à jour le : {{ article.mis_a_jour_le }}</small>
-            </article>
-        {% empty %}
-            <p style="color: var(--discret);">Aucun article dans cette rubrique pour le moment.</p>
-        {% endfor %}
-    </section>
+  <section style="margin-top: var(--l);">
+    <h2>1. Méthodes Préventives</h2>
+    {% for article in articles_prevention %}
+        <article style="background: var(--surface); padding: var(--s); border-radius: var(--rayon); margin-bottom: var(--s); box-shadow: var(--ombre);">
+            <h3>{{ article.titre }}</h3>
+            
+            <!-- Aperçu court -->
+            <p id="court-{{ article.id }}">
+                {{ article.contenu|truncatewords:25 }}
+                <a href="javascript:void(0)" onclick="afficherTout({{ article.id }})" style="color: var(--primaire, #007bff); font-weight: bold; text-decoration: none;">Lire la suite</a>
+            </p>
+            
+            <!-- Contenu complet (caché par défaut) -->
+            <div id="complet-{{ article.id }}" style="display: none;">
+                <p>{{ article.contenu|linebreaks }}</p>
+                <a href="javascript:void(0)" onclick="reduireTexte({{ article.id }})" style="color: var(--discret); font-size: 0.9em; text-decoration: underline;">Réduire</a>
+            </div>
 
-    <!-- Rubrique Symptômes -->
-    <section style="margin-top: var(--l);">
-        <h2>2. Symptômes et Signes d'Alerte</h2>
-        {% for article in articles_symptomes %}
-            <article style="background: var(--surface); padding: var(--s); border-radius: var(--rayon); margin-bottom: var(--s); box-shadow: var(--ombre);">
-                <h3>{{ article.titre }}</h3>
-                <p>{{ article.contenu }}</p>
-                <small style="color: var(--discret);">Source : {{ article.source }} | Mis à jour le : {{ article.mis_a_jour_le }}</small>
-            </article>
-        {% empty %}
-            <p style="color: var(--discret);">Aucun article dans cette rubrique pour le moment.</p>
-        {% endfor %}
-        <div style="margin-top: var(--s); padding: var(--s); background: var(--surface); border: 1px solid var(--bordure); border-radius: var(--rayon); box-shadow: var(--ombre);">
-             <p style="margin: 0; font-size: 16px; color: var(--texte); font-weight: bold;">
-                Souhaitez-vous voir des images d'illustration pour ces symptômes ?
-             </p>
-             <a href="{% url 'galerie_symptomes' %}" class="btn-principal" style="margin-top: var(--xs); display: inline-block; padding: var(--xs) var(--s); font-size: 14px;">
-                 Consulter les illustrations
-             </a>
-        </div>
-    </section>
+            <small style="color: var(--discret); display: block; margin-top: var(--xs);">Source : {{ article.source }} | Mis à jour le : {{ article.mis_a_jour_le }}</small>
+        </article>
+    {% empty %}
+        <p style="color: var(--discret);">Aucun article dans cette rubrique pour le moment.</p>
+    {% endfor %}
+  </section>
 
-    <!-- Rubrique Importance Dépistage -->
-    <section style="margin-top: var(--l);">
-        <h2>3. Le Dépistage Précoce</h2>
-        {% for article in articles_depistage %}
-            <article style="background: var(--surface); padding: var(--s); border-radius: var(--rayon); margin-bottom: var(--s); box-shadow: var(--ombre);">
-                <h3>{{ article.titre }}</h3>
-                <p>{{ article.contenu }}</p>
-                <small style="color: var(--discret);">Source : {{ article.source }} | Mis à jour le : {{ article.mis_a_jour_le }}</small>
-            </article>
-        {% empty %}
-            <p style="color: var(--discret);">Aucun article dans cette rubrique pour le moment.</p>
-        {% endfor %}
-    </section>
+  <!-- Rubrique Symptômes -->
+  <section style="margin-top: var(--l);">
+    <h2>2. Symptômes et Signes d'Alerte</h2>
+    {% for article in articles_symptomes %}
+        <article style="background: var(--surface); padding: var(--s); border-radius: var(--rayon); margin-bottom: var(--s); box-shadow: var(--ombre);">
+            <h3>{{ article.titre }}</h3>
+            
+            <!-- Aperçu court -->
+            <p id="court-{{ article.id }}">
+                {{ article.contenu|truncatewords:25 }}
+                <a href="javascript:void(0)" onclick="afficherTout({{ article.id }})" style="color: var(--primaire, #007bff); font-weight: bold; text-decoration: none;">Lire la suite</a>
+            </p>
+            
+            <!-- Contenu complet (caché par défaut) -->
+            <div id="complet-{{ article.id }}" style="display: none;">
+                <p>{{ article.contenu|linebreaks }}</p>
+                <a href="javascript:void(0)" onclick="reduireTexte({{ article.id }})" style="color: var(--discret); font-size: 0.9em; text-decoration: underline;">Réduire</a>
+            </div>
+
+            <small style="color: var(--discret); display: block; margin-top: var(--xs);">Source : {{ article.source }} | Mis à jour le : {{ article.mis_a_jour_le }}</small>
+        </article>
+    {% empty %}
+        <p style="color: var(--discret);">Aucun article dans cette rubrique pour le moment.</p>
+    {% endfor %}
+    
+    <div style="margin-top: var(--s); padding: var(--s); background: var(--surface); border: 1px solid var(--bordure); border-radius: var(--rayon); box-shadow: var(--ombre);">
+         <p style="margin: 0; font-size: 16px; color: var(--texte); font-weight: bold;">
+            Souhaitez-vous voir des images d'illustration pour ces symptômes ?
+         </p>
+         <a href="{% url 'galerie_symptomes' %}" class="btn-principal" style="margin-top: var(--xs); display: inline-block; padding: var(--xs) var(--s); font-size: 14px;">
+             Consulter les illustrations
+         </a>
+    </div>
+  </section>
+
+  <!-- Rubrique Importance Dépistage -->
+  <section style="margin-top: var(--l);">
+    <h2>3. Le Dépistage Précoce</h2>
+    {% for article in articles_depistage %}
+        <article style="background: var(--surface); padding: var(--s); border-radius: var(--rayon); margin-bottom: var(--s); box-shadow: var(--ombre);">
+            <h3>{{ article.titre }}</h3>
+            
+            <!-- Aperçu court -->
+            <p id="court-{{ article.id }}">
+                {{ article.contenu|truncatewords:25 }}
+                <a href="javascript:void(0)" onclick="afficherTout({{ article.id }})" style="color: var(--primaire, #007bff); font-weight: bold; text-decoration: none;">Lire la suite</a>
+            </p>
+            
+            <!-- Contenu complet (caché par défaut) -->
+            <div id="complet-{{ article.id }}" style="display: none;">
+                <p>{{ article.contenu|linebreaks }}</p>
+                <a href="javascript:void(0)" onclick="reduireTexte({{ article.id }})" style="color: var(--discret); font-size: 0.9em; text-decoration: underline;">Réduire</a>
+            </div>
+
+            <small style="color: var(--discret); display: block; margin-top: var(--xs);">Source : {{ article.source }} | Mis à jour le : {{ article.mis_a_jour_le }}</small>
+        </article>
+    {% empty %}
+        <p style="color: var(--discret);">Aucun article dans cette rubrique pour le moment.</p>
+    {% endfor %}
+  </section>
 </div>
+<!-- Script pour ouvrir et fermer les articles -->
+<script>
+function afficherTout(id) {
+    document.getElementById('court-' + id).style.display = 'none';
+    document.getElementById('complet-' + id).style.display = 'block';
+}
+function reduireTexte(id) {
+    document.getElementById('complet-' + id).style.display = 'none';
+    document.getElementById('court-' + id).style.display = 'block';
+}
+</script>
+
 {% endblock %}
